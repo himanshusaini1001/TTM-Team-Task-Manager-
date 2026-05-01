@@ -5,6 +5,12 @@ Production-ready **Team Task Manager** web app with:
 - **Backend**: Node.js + Express + MongoDB (Mongoose) + Joi validation + JWT auth + RBAC
 - **Frontend**: Vite + React + Tailwind + React Router + React Query
 
+## Deploy on Railway
+
+Use the dedicated guide:
+
+- `RAILWAY_DEPLOYMENT.md`
+
 ## Prerequisites
 
 - Node.js installed

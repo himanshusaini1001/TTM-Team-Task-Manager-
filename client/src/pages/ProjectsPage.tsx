@@ -63,7 +63,7 @@ export function ProjectsPage() {
       </div>
 
       {user?.role === "admin" && (
-        <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-950 p-5">
+        <div className="mt-6 rounded-2xl border border-slate-700/70 bg-slate-900/70 p-5">
           <h2 className="font-semibold">Create project</h2>
           <form
             className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3"
@@ -77,7 +77,7 @@ export function ProjectsPage() {
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="mt-1 w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 outline-none focus:ring-2 focus:ring-indigo-500"
+                className="mt-1 w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2 outline-none focus:ring-2 focus:ring-teal-500"
                 required
                 minLength={2}
               />
@@ -87,7 +87,7 @@ export function ProjectsPage() {
               <input
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="mt-1 w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 outline-none focus:ring-2 focus:ring-indigo-500"
+                className="mt-1 w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2 outline-none focus:ring-2 focus:ring-teal-500"
               />
             </div>
 
@@ -100,7 +100,7 @@ export function ProjectsPage() {
             <div className="md:col-span-2">
               <button
                 disabled={createM.isPending}
-                className="rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 px-4 py-2 font-medium"
+                className="rounded-lg bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 disabled:opacity-60 px-4 py-2 font-medium text-slate-950"
               >
                 {createM.isPending ? "Creating..." : "Create"}
               </button>
@@ -119,7 +119,7 @@ export function ProjectsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {q.data?.projects?.map((p) => (
-            <div key={p._id} className="rounded-2xl border border-slate-800 bg-slate-950 p-5">
+            <div key={p._id} className="rounded-2xl border border-slate-700/70 bg-slate-900/70 p-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="text-lg font-semibold">{p.name}</div>
@@ -135,7 +135,7 @@ export function ProjectsPage() {
                     p.members.map((m) => (
                       <span
                         key={m._id}
-                        className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs"
+                        className="inline-flex items-center gap-2 rounded-full border border-slate-600 bg-slate-950/80 px-3 py-1 text-xs"
                       >
                         {m.name}
                         {user?.role === "admin" && (
@@ -162,7 +162,7 @@ export function ProjectsPage() {
                     onChange={(e) =>
                       setMemberSelection((prev) => ({ ...prev, [p._id]: e.target.value }))
                     }
-                    className="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 text-sm"
+                    className="rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2 text-sm"
                   >
                     <option value="">Select member to add</option>
                     {usersQ.data?.users
@@ -179,7 +179,7 @@ export function ProjectsPage() {
                       if (!selectedUserId) return;
                       addMemberM.mutate({ projectId: p._id, userId: selectedUserId });
                     }}
-                    className="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-2 text-sm"
+                    className="rounded-lg bg-violet-600/90 hover:bg-violet-500 px-3 py-2 text-sm"
                   >
                     Add member
                   </button>

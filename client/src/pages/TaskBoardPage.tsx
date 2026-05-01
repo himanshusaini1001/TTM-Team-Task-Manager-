@@ -118,14 +118,14 @@ export function TaskBoardPage() {
       </div>
 
       {/* Filters */}
-      <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-950 p-5">
+      <div className="mt-6 rounded-2xl border border-slate-700/70 bg-slate-900/70 p-5">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
           <div>
             <label className="text-sm text-slate-300">Project</label>
             <select
               value={projectId}
               onChange={(e) => setProjectId(e.target.value)}
-              className="mt-1 w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2"
+              className="mt-1 w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2"
             >
               <option value="">All</option>
               {projectsQ.data?.projects?.map((p) => (
@@ -140,7 +140,7 @@ export function TaskBoardPage() {
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value as any)}
-              className="mt-1 w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2"
+              className="mt-1 w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2"
             >
               <option value="">All</option>
               <option value="Pending">Pending</option>
@@ -153,7 +153,7 @@ export function TaskBoardPage() {
             <select
               value={priority}
               onChange={(e) => setPriority(e.target.value as any)}
-              className="mt-1 w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2"
+              className="mt-1 w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2"
             >
               <option value="">All</option>
               <option value="Low">Low</option>
@@ -166,7 +166,7 @@ export function TaskBoardPage() {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="mt-1 w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2"
+              className="mt-1 w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2"
               placeholder="Task title…"
             />
           </div>
@@ -186,7 +186,7 @@ export function TaskBoardPage() {
 
       {/* Create task (admin only) */}
       {user?.role === "admin" && (
-        <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-950 p-5">
+        <div className="mt-6 rounded-2xl border border-slate-700/70 bg-slate-900/70 p-5">
           <h2 className="font-semibold">Create task</h2>
           <p className="text-sm text-slate-400 mt-1">
             Choose a project first; assignee must be a member of that project (or you).
@@ -207,7 +207,7 @@ export function TaskBoardPage() {
                   setNewProjectId(e.target.value);
                   setNewAssigneeId("");
                 }}
-                className="mt-1 w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2"
+                className="mt-1 w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2"
                 required
               >
                 <option value="" disabled>
@@ -226,7 +226,7 @@ export function TaskBoardPage() {
               <select
                 value={newAssigneeId}
                 onChange={(e) => setNewAssigneeId(e.target.value)}
-                className="mt-1 w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2"
+                className="mt-1 w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2"
                 required
                 disabled={!newProjectId}
               >
@@ -248,7 +248,7 @@ export function TaskBoardPage() {
               <input
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
-                className="mt-1 w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2"
+                className="mt-1 w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2"
                 required
                 minLength={2}
               />
@@ -258,7 +258,7 @@ export function TaskBoardPage() {
               <input
                 value={newDeadline}
                 onChange={(e) => setNewDeadline(e.target.value)}
-                className="mt-1 w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2"
+                className="mt-1 w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2"
                 type="date"
                 required
               />
@@ -268,7 +268,7 @@ export function TaskBoardPage() {
               <select
                 value={newPriority}
                 onChange={(e) => setNewPriority(e.target.value as any)}
-                className="mt-1 w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2"
+                className="mt-1 w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2"
               >
                 <option value="Low">Low</option>
                 <option value="Medium">Medium</option>
@@ -280,7 +280,7 @@ export function TaskBoardPage() {
               <select
                 value={newStatus}
                 onChange={(e) => setNewStatus(e.target.value as any)}
-                className="mt-1 w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2"
+                className="mt-1 w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2"
               >
                 <option value="Pending">Pending</option>
                 <option value="In Progress">In Progress</option>
@@ -292,7 +292,7 @@ export function TaskBoardPage() {
               <textarea
                 value={newDesc}
                 onChange={(e) => setNewDesc(e.target.value)}
-                className="mt-1 w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2"
+                className="mt-1 w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2"
                 rows={3}
               />
             </div>
@@ -306,7 +306,7 @@ export function TaskBoardPage() {
             <div className="md:col-span-2">
               <button
                 disabled={createM.isPending}
-                className="rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 px-4 py-2 font-medium"
+                className="rounded-lg bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 disabled:opacity-60 px-4 py-2 font-medium text-slate-950"
               >
                 {createM.isPending ? "Creating..." : "Create task"}
               </button>
@@ -326,7 +326,7 @@ export function TaskBoardPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           {(["Pending", "In Progress", "Completed"] as TaskStatus[]).map((col) => (
-            <div key={col} className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
+            <div key={col} className="rounded-2xl border border-slate-700/70 bg-slate-900/70 p-4">
               <div className="flex items-center justify-between">
                 <h3 className="font-semibold">{col}</h3>
                 <span className="text-xs text-slate-400">{grouped[col].length}</span>
@@ -369,7 +369,7 @@ export function TaskBoardPage() {
                           onChange={(e) =>
                             updateM.mutate({ taskId: t._id, payload: { status: e.target.value } })
                           }
-                          className="rounded-lg bg-slate-900 border border-slate-800 px-2 py-1 text-sm"
+                          className="rounded-lg bg-slate-950/80 border border-slate-700 px-2 py-1 text-sm"
                         >
                           <option value="Pending">Pending</option>
                           <option value="In Progress">In Progress</option>
@@ -378,7 +378,7 @@ export function TaskBoardPage() {
                         {user?.role === "admin" && (
                           <button
                             onClick={() => deleteM.mutate(t._id)}
-                            className="rounded-lg bg-slate-800 hover:bg-slate-700 px-2 py-1 text-sm"
+                            className="rounded-lg bg-violet-600/90 hover:bg-violet-500 px-2 py-1 text-sm"
                           >
                             Delete
                           </button>

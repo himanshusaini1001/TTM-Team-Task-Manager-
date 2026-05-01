@@ -20,7 +20,7 @@ export function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-950 p-6">
+      <div className="w-full max-w-md rounded-2xl border border-slate-700/70 bg-slate-900/70 p-6 shadow-xl shadow-slate-950/60">
         <h1 className="text-xl font-semibold">Login</h1>
         <p className="text-sm text-slate-400 mt-1">Welcome back. Sign in to continue.</p>
 
@@ -36,7 +36,7 @@ export function LoginPage() {
             <input
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 outline-none focus:ring-2 focus:ring-indigo-500"
+              className="mt-1 w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2 outline-none focus:ring-2 focus:ring-teal-500"
               placeholder="you@example.com"
               type="email"
               required
@@ -47,7 +47,7 @@ export function LoginPage() {
             <input
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 outline-none focus:ring-2 focus:ring-indigo-500"
+              className="mt-1 w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2 outline-none focus:ring-2 focus:ring-teal-500"
               placeholder="********"
               type="password"
               required
@@ -63,7 +63,7 @@ export function LoginPage() {
 
           <button
             disabled={m.isPending}
-            className="w-full rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 px-3 py-2 font-medium"
+            className="w-full rounded-lg bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 disabled:opacity-60 px-3 py-2 font-medium text-slate-950"
           >
             {m.isPending ? "Signing in..." : "Sign in"}
           </button>
@@ -71,7 +71,7 @@ export function LoginPage() {
           <button
             type="button"
             onClick={() => nav("/signup")}
-            className="w-full rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-2 font-medium"
+            className="w-full rounded-lg bg-violet-600/90 hover:bg-violet-500 px-3 py-2 font-medium"
           >
             Create an account
           </button>

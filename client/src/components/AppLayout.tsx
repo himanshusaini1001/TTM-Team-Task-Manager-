@@ -6,8 +6,10 @@ function NavItem({ to, label }: { to: string; label: string }) {
     <NavLink
       to={to}
       className={({ isActive }) =>
-        `px-3 py-2 rounded-lg text-sm ${
-          isActive ? "bg-slate-800 text-white" : "text-slate-300 hover:bg-slate-900"
+        `px-3 py-2 rounded-lg text-sm transition-colors ${
+          isActive
+            ? "bg-teal-500/20 text-teal-200 border border-teal-400/40"
+            : "text-slate-300 hover:bg-slate-800/70"
         }`
       }
     >
@@ -22,7 +24,7 @@ export function AppLayout() {
 
   return (
     <div className="min-h-full">
-      <header className="sticky top-0 z-10 border-b border-slate-800 bg-slate-950/80 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b border-slate-700/70 bg-slate-950/65 backdrop-blur">
         <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
           <Link to="/dashboard" className="font-semibold tracking-tight">
             Team Task Manager
@@ -43,7 +45,7 @@ export function AppLayout() {
                 clearUser();
                 nav("/login");
               }}
-              className="px-3 py-2 rounded-lg text-sm bg-slate-800 hover:bg-slate-700"
+              className="px-3 py-2 rounded-lg text-sm bg-violet-600/90 hover:bg-violet-500 transition-colors"
             >
               Logout
             </button>

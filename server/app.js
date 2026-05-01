@@ -22,9 +22,21 @@ const app = express();
 app.set("trust proxy", 1);
 
 app.use(helmet());
+const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:5173")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 app.use(
   cors({
-    origin: process.env.CORS_ORIGIN || "http://localhost:5173",
+    origin(origin, cb) {
+      // Allow non-browser requests (like health checks and Postman).
+      if (!origin) return cb(null, true);
+      if (allowedOrigins.includes(origin)) return cb(null, true);
+      const corsError = new Error("Not allowed by CORS");
+      corsError.status = 403;
+      return cb(corsError);
+    },
     credentials: true,
   })
 );
